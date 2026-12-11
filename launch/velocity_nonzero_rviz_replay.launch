@@ -1,0 +1,19 @@
+<launch>
+  <arg name="bag" default="" />
+  <arg name="play_bag" default="true" />
+  <arg name="rate" default="1.0" />
+  <arg name="velocity_eps" default="0.0" />
+
+  <param name="/use_sim_time" value="true" />
+
+  <node pkg="faster_lio" type="velocity_nonzero_rviz_path.py"
+        name="velocity_nonzero_rviz_path" output="screen">
+    <param name="velocity_eps" value="$(arg velocity_eps)" />
+  </node>
+
+  <node pkg="rviz" type="rviz" name="rviz" output="screen"
+        args="-d $(find faster_lio)/rviz_cfg/velocity_nonzero_replay.rviz" />
+
+  <node if="$(arg play_bag)" pkg="rosbag" type="play" name="bag_play"
+        output="screen" args="--clock -r $(arg rate) $(arg bag)" />
+</launch>

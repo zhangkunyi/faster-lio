@@ -1,0 +1,15 @@
+<launch>
+  <arg name="bag" default="" />
+  <arg name="velocity_eps" default="0.0" />
+  <arg name="scan_stride" default="2" />
+  <arg name="max_points" default="700000" />
+  <arg name="speed_max" default="5.0" />
+  <param name="/use_sim_time" value="false" />
+
+  <node pkg="faster_lio" type="publish_final_bag_visualization.py"
+        name="publish_final_bag_visualization" output="screen"
+        args="$(arg bag) --velocity-eps $(arg velocity_eps) --scan-stride $(arg scan_stride) --max-points $(arg max_points) --speed-max $(arg speed_max)" />
+
+  <node pkg="rviz" type="rviz" name="rviz" output="screen"
+        args="-d $(find faster_lio)/rviz_cfg/final_bag_sim_style.rviz" />
+</launch>

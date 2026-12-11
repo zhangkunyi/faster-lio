@@ -1,0 +1,85 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Enabled: true
+      Name: Grid
+      Plane: XY
+      Plane Cell Count: 50
+      Cell Size: 5
+      Color: 120; 120; 120
+      Alpha: 0.35
+      Reference Frame: world
+    - Class: rviz/PointCloud2
+      Enabled: true
+      Name: cloud_registered
+      Topic: /laserMapping/cloud_registered
+      Fixed Frame: world
+      Queue Size: 10
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: AxisColor
+      Axis: Z
+      Alpha: 0.75
+      Selectable: false
+    - Class: rviz/Path
+      Enabled: true
+      Name: odom trajectory
+      Topic: /planning/velocity_nonzero_odom_path
+      Color: 255; 45; 45
+      Alpha: 1
+      Line Style: Billboards
+      Line Width: 0.25
+      Pose Style: None
+      Buffer Length: 1
+    - Class: rviz/Path
+      Enabled: true
+      Name: position command path
+      Topic: /planning/velocity_nonzero_path
+      Color: 255; 180; 0
+      Alpha: 1
+      Line Style: Billboards
+      Line Width: 0.18
+      Pose Style: None
+      Buffer Length: 1
+    - Class: rviz/Odometry
+      Enabled: true
+      Name: odom pose
+      Topic: /ekf_fuser/odom
+      Keep: 1
+      Shape:
+        Value: Axes
+        Axes Length: 1
+        Axes Radius: 0.08
+      Covariance:
+        Value: false
+  Enabled: true
+  Global Options:
+    Background Color: 40; 45; 48
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/FocusCamera
+  Views:
+    Current:
+      Class: rviz/XYOrbit
+      Distance: 100
+      Focal Point:
+        X: 30
+        Y: 0
+        Z: 0
+      Pitch: 1.0
+      Yaw: 0.8
+      Target Frame: world
+Window Geometry:
+  Width: 1600
+  Height: 1000

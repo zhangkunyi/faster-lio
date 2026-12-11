@@ -1,0 +1,61 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Enabled: true
+      Name: Grid
+      Reference Frame: world
+      Plane: XY
+      Plane Cell Count: 50
+      Cell Size: 5
+      Color: 120; 120; 120
+      Alpha: 0.35
+    - Class: rviz/PointCloud2
+      Enabled: true
+      Name: final explored map
+      Topic: /planning/final_cloud_map
+      Queue Size: 1
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 0; 190; 160
+      Alpha: 1
+      Selectable: false
+    - Class: rviz/MarkerArray
+      Enabled: true
+      Marker Topic: /planning/final_trajectory_markers
+      Name: final trajectories
+      Namespaces:
+        commanded_traj: true
+        real_traj: true
+      Queue Size: 10
+  Enabled: true
+  Global Options:
+    Background Color: 255; 255; 255
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/FocusCamera
+  Views:
+    Current:
+      Class: rviz/XYOrbit
+      Distance: 115
+      Focal Point:
+        X: 35
+        Y: -8
+        Z: 0
+      Pitch: 1.0
+      Yaw: 0.8
+      Target Frame: world
+Window Geometry:
+  Width: 1600
+  Height: 1000
